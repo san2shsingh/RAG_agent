@@ -1,0 +1,14 @@
+I architected the backend for a Legal Document Intelligence platform at client infra to automate the manual review of contracts like LPAs, NDAs, and MSAs. 
+Legal teams previously spent hours comparing agreements against internal standards, and our goal was to significantly reduce that effort using AI.
+
+I designed a four-stage pipeline. 
+First, documents are ingested (PDF/DOCX), stored locally with asynchronous S3 sync, and metadata is saved in PostgreSQL to ensure reliability. 
+
+Second, the parsing stage extracts clean, structured text using tools like PyMuPDF and python-docx, removing noise such as headers and appendices. 
+
+Third, clause extraction leverages an LLM (Anthropic Claude) to identify key sections. To handle large documents, I implemented intelligent chunking based on document structure, optimized token usage, and enabled parallel processing to reduce latency. 
+
+Finally, the comparison stage evaluates clauses against predefined playbook standards and generates an interactive redline for users.
+Key decisions included using FastAPI for async performance, local-first storage for resilience, and session persistence for long-running tasks. 
+
+The platform reduced review time from hours to minutes while supporting end-to-end workflows from upload to analysis, reporting, and follow-up queries.
